@@ -8,6 +8,22 @@
   transform: scale(1);
   animation: pulse-black 2s infinite;
 }
+.blob-white {
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 1);
+  margin: 10px;
+  transform: scale(1);
+  animation: pulse-white 2s infinite;
+}
+.blob-red {
+  background: red;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(255, 0, 0, 1);
+  margin: 10px;
+  transform: scale(1);
+  animation: pulse-red 2s infinite;
+}
 
 @keyframes pulse-black {
   0% {
@@ -23,6 +39,38 @@
   100% {
     transform: scale(0.95);
     box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+@keyframes pulse-white {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+@keyframes pulse-red {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(255, 0, 0, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
   }
 }
 
@@ -113,11 +161,11 @@
   opacity: 0;
   top: -40px;
   transition: all 850ms ease-in-out;
-}
 
-.inview-elem-top.is-inview-elem {
-  opacity: 1;
-  top: 0;
+  &.is-inview-elem {
+    opacity: 1;
+    top: 0;
+  }
 }
 
 .inview-elem-left {
@@ -125,12 +173,25 @@
   opacity: 0;
   left: -40px;
   transition: all 850ms ease-in-out;
+
+  &.is-inview-elem {
+    opacity: 1;
+    left: 0;
+  }
 }
 
-.inview-elem-left.is-inview-elem {
-  opacity: 1;
-  left: 0;
+.inview-elem-left--opacity-i{
+  position: relative;
+  opacity: 0;
+  left: -40px;
+  transition: all 850ms ease-in-out;
+
+  &.is-inview-elem {
+    opacity: 0.3;
+    left: 0;
+  }
 }
+
 
 .inview-elem-right {
   position: relative;
